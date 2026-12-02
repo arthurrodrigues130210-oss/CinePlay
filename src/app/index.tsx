@@ -1,98 +1,212 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import Cabecalho from '@/components/cabecalho';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <ScrollView style={styles.fundo}>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      
+      <View style={styles.container}>
+        <Text style={styles.titulo}>CinePlay</Text>
+        <Text style={styles.subtitulo}>
+          Confira os melhores filmes e séries do momento.
+        </Text>
+        <Cabecalho/>
+      </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+    
+      <Text style={styles.boasVindas}>
+        Bem-vindo ao CinePlay!
+      </Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <Text style={styles.destaque}>
+        Filmes em cartaz
+      </Text>
+
+     
+      <View style={styles.card}>
+        <Image
+          source={require('../../assets/images/it.jpg')}
+          style={styles.imagem}
+        />
+        <View style={styles.info}>
+          <Text style={styles.nome}>It a Coisa</Text>
+          <Text style={styles.texto}>Suspense/Terror</Text>
+          <Text style={styles.texto}>138 minutos</Text>
+          <Text style={styles.texto}>Sessão: 22h00</Text>
+          <Text style={styles.disponivel}>Ingressos disponíveis</Text>
+        </View>
+      </View>
+
+      
+      <View style={styles.card}>
+        <Image
+          source={require('../../assets/images/brokebackMountain.jpg')}
+          style={styles.imagem}
+        />
+        <View style={styles.info}>
+          <Text style={styles.nome}>Brokeback Mountain</Text>
+          <Text style={styles.texto}>Drama/Rômance</Text>
+          <Text style={styles.texto}>169 minutos</Text>
+          <Text style={styles.texto}>Sessão: 21h15</Text>
+          <Text style={styles.disponivel}>Ingressos disponíveis</Text>
+        </View>
+      </View>
+
+      
+      <View style={styles.card}>
+        <Image
+          source={require('../../assets/images/cidadeDeus.jpg')}
+          style={styles.imagem}
+        />
+        <View style={styles.info}>
+          <Text style={styles.nome}>Cidade Deus</Text>
+          <Text style={styles.texto}>Ação/Drama</Text>
+          <Text style={styles.texto}>107 minutos</Text>
+          <Text style={styles.texto}>Sessão: 20h00</Text>
+          <Text style={styles.esgotado}>Sessão esgotada</Text>
+        </View>
+      </View>
+
+      
+      <View style={styles.card}>
+        <Image
+          source={require('../../assets/images/obsession.jpg')}
+          style={styles.imagem}
+        />
+        <View style={styles.info}>
+          <Text style={styles.nome}>OBSESSION</Text>
+          <Text style={styles.texto}>Terror Sobrenatural</Text>
+          <Text style={styles.texto}>118 minutos</Text>
+          <Text style={styles.texto}>Sessão: 19h30</Text>
+          <Text style={styles.disponivel}>Ingressos disponíveis</Text>
+        </View>
+      </View>
+
+      
+      <View style={styles.card}>
+        <Image
+          source={require('../../assets/images/pearl.jpg')}
+          style={styles.imagem}
+        />
+        <View style={styles.info}>
+          <Text style={styles.nome}>Pearl</Text>
+          <Text style={styles.texto}>Terror/Drama</Text>
+          <Text style={styles.texto}>140 minutos</Text>
+          <Text style={styles.texto}>Sessão: 20h00</Text>
+          <Text style={styles.esgotado}>Sessão esgotada</Text>
+        </View>
+      </View>
+
+       
+      <View style={styles.card}>
+        <Image
+          source={require('../../assets/images/ruivinha.jpg')}
+          style={styles.imagem}
+        />
+        <View style={styles.info}>
+          <Text style={styles.nome}>I AM NOT OKAY WITH THIS</Text>
+          <Text style={styles.texto}>Adolecente/Drama/Suspense</Text>
+          <Text style={styles.texto}>1067 minutos</Text>
+          <Text style={styles.texto}>Sessão: 20h00</Text>
+          <Text style={styles.esgotado}>Sessão esgotada</Text>
+        </View>
+      </View>
+
+
+
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+
+  fundo: {
+    flex: 1,
+    backgroundColor: '#1a1a1a',
+  },
+
   container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+    backgroundColor: '#e90f0f',
+    padding: 24,
+    borderRadius: 16,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    margin: 15,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  titulo: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#000000',
   },
-  title: {
+
+  subtitulo: {
+    fontSize: 14,
+    color: '#000000',
+    marginTop: 8,
     textAlign: 'center',
   },
-  code: {
-    textTransform: 'uppercase',
+
+  boasVindas: {
+    color: '#ffffff',
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginHorizontal: 20,
+    marginTop: 10,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  destaque: {
+    color: '#e90f0f',
+    fontSize: 22,
+    fontWeight: 'bold',
+    margin: 20,
   },
+
+  card: {
+    backgroundColor: '#333333',
+    marginHorizontal: 20,
+    marginBottom: 20,
+    borderRadius: 12,
+    overflow: 'hidden',
+    flexDirection: 'row',
+  },
+
+  imagem: {
+    width: 110,
+    height: 160,
+  },
+
+  info: {
+    flex: 1,
+    padding: 12,
+    justifyContent: 'center',
+  },
+
+  nome: {
+    color: '#ffffff',
+    fontSize: 17,
+    fontWeight: 'bold',
+    marginBottom: 8,
+  },
+
+  texto: {
+    color: '#dddddd',
+    fontSize: 12,
+    marginBottom: 5,
+  },
+
+  disponivel: {
+    color: '#00cc66',
+    fontWeight: 'bold',
+    marginTop: 5,
+    fontSize: 12,
+  },
+
+  esgotado: {
+    color: '#ff3333',
+    fontWeight: 'bold',
+    marginTop: 5,
+    fontSize: 12,
+  },
+
 });
